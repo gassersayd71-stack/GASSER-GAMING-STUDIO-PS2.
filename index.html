@@ -1,0 +1,210 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#070b16">
+<title>GASSER GAMING STUDIO</title>
+<style>
+:root{color-scheme:dark;--blue:#168cff;--purple:#8b5cf6;--panel:#101a2d}
+*{box-sizing:border-box}
+body{margin:0;background:radial-gradient(circle at 50% 0,#12305a 0,#070b16 48%);color:#f4f7ff;font-family:system-ui,Arial,sans-serif}
+header{padding:24px 16px 18px;text-align:center;border-bottom:1px solid #1c3558}
+.logo{font-size:12px;letter-spacing:4px;color:#67b5ff;font-weight:800}
+h1{font-size:24px;margin:8px 0 4px}.sub{color:#a8bad3;font-size:13px}
+main{width:min(720px,100%);margin:auto;padding:16px;display:grid;gap:14px}
+.panel{background:linear-gradient(145deg,#14233b,#0d1526);border:1px solid #24466f;border-radius:18px;padding:15px;box-shadow:0 12px 35px #0006;min-width:0}
+h2{font-size:16px;margin:0 0 12px;color:#b9dcff}
+.preview{position:relative;background:#03060d;border:1px solid #37628f;border-radius:13px;min-height:220px;overflow:hidden;display:grid;place-items:center}
+.placeholder{text-align:center;color:#8fa8c8;padding:25px}.placeholder b{display:block;font-size:34px;margin-bottom:8px}
+.cam-frame{position:absolute;z-index:2;width:34%;max-width:190px;aspect-ratio:4/3;display:none;overflow:hidden;border:3px solid transparent;border-radius:14px;background:linear-gradient(#050b18,#050b18) padding-box,linear-gradient(135deg,#168cff,#a855f7) border-box;box-shadow:0 0 16px #168cff77}
+.cam-frame video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-frame.top-right{top:9px;right:9px}.cam-frame.top-left{top:9px;left:9px}
+.cam-frame.bottom-right{bottom:9px;right:9px}.cam-frame.bottom-left{bottom:9px;left:9px}
+.row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
+button,select{border:0;border-radius:12px;padding:12px 14px;font-weight:800;color:white;background:#176fd0;flex:1;min-width:115px;cursor:pointer}
+button.secondary,select{background:#253853;border:1px solid #355477}
+button.record{background:#d92f55}button:disabled{opacity:.45;cursor:not-allowed}
+.status{font-size:12px;color:#b8cbe5;margin-top:10px;line-height:1.7;overflow-wrap:anywhere}
+.control{margin-top:12px;padding:12px;border-radius:13px;background:#091426;border:1px solid #203d61}
+.control-head{display:flex;justify-content:space-between;gap:8px;font-size:13px;font-weight:750}
+input[type=range]{width:100%;accent-color:#2695ff;direction:ltr;margin:13px 0 4px}
+.small,.note{font-size:12px;line-height:1.7;color:#9fb2cc}
+.game{height:125px;background:linear-gradient(135deg,#102a4c,#080d19);border-radius:13px;display:grid;place-items:center;text-align:center;color:#91acd0}
+footer{text-align:center;padding:12px 18px 28px;color:#6f88a9;font-size:11px}
+@media(max-width:420px){h1{font-size:21px}.cam-frame{width:39%}}
+</style>
+</head>
+<body>
+<header><div class="logo">GASSER PRESENTS</div><h1>GASSER GAMING STUDIO</h1><div class="sub">YOUR GAME. YOUR MOMENT. YOUR CHANNEL.</div></header>
+<main>
+<section class="panel">
+<h2>🎥 كاميرا الوجه والميكروفون</h2>
+<div class="preview" id="preview">
+ <div class="placeholder" id="placeholder"><b>📷</b>معاينة الكاميرا هتظهر هنا</div>
+ <div class="cam-frame bottom-right" id="camFrame"><video id="cam" autoplay playsinline muted></video></div>
+</div>
+<div class="row"><button id="start" type="button">تشغيل الكاميرا</button><button id="stop" class="secondary" type="button" disabled>إيقاف الكاميرا</button></div>
+<div class="control">
+ <div class="control-head"><label for="camPosition">📍 مكان إطار الكاميرا</label></div>
+ <select id="camPosition">
+  <option value="top-right">فوق على اليمين</option><option value="top-left">فوق على الشمال</option>
+  <option value="bottom-right" selected>تحت على اليمين</option><option value="bottom-left">تحت على الشمال</option>
+ </select>
+</div>
+<div class="control">
+ <div class="control-head"><label for="micVolume">🎤 مستوى صوت الميكروفون</label><output id="micValue">100%</output></div>
+ <input id="micVolume" type="range" min="0" max="150" value="100" step="1">
+ <div class="small">يتحكم في مستوى الميكروفون داخل التسجيل. لا يغيّر مستوى صوت الهاتف العام.</div>
+</div>
+<div class="control">
+ <div class="control-head"><label for="gameVolume">🎮 مستوى صوت اللعبة</label><output id="gameValue">غير متاح</output></div>
+ <input id="gameVolume" type="range" min="0" max="150" value="35" disabled>
+ <div class="small">غير متاح حتى نوصل صوت اللعبة من كارت التقاط أو مصدر صوت داخل المتصفح.</div>
+</div>
+<div class="status" id="camStatus" aria-live="polite">الحالة: الكاميرا لم تبدأ بعد.</div>
+</section>
+<section class="panel">
+<h2>🎮 شاشة اللعبة</h2>
+<div class="game">مكان عرض لعبة PS2<br><small>سيتم ربط كارت الالتقاط في مرحلة لاحقة</small></div>
+</section>
+<section class="panel">
+<h2>🔴 تسجيل فيديو تجريبي</h2>
+<div class="row"><button id="record" class="record" type="button" disabled>بدء التسجيل</button><button id="finish" class="secondary" type="button" disabled>إنهاء التسجيل</button></div>
+<div class="status" id="recStatus" aria-live="polite">شغّل الكاميرا أولًا لبدء التسجيل.</div>
+</section>
+<section class="panel note">هذه النسخة تشغّل كاميرا الوجه وتسجل الفيديو وصوت الميكروفون. لا تسجل لعبة PS2 ولا تقدم بثًا مباشرًا قبل توصيل مصدر اللعبة وبناء ميزة البث.</section>
+</main>
+<footer>GASSER GAMING STUDIO • MOBILE STUDIO</footer>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const cam=$('cam'),camFrame=$('camFrame'),placeholder=$('placeholder');
+const startBtn=$('start'),stopBtn=$('stop'),recordBtn=$('record'),finishBtn=$('finish');
+const camStatus=$('camStatus'),recStatus=$('recStatus'),micSlider=$('micVolume'),micValue=$('micValue');
+let cameraStream=null,recordingStream=null,recorder=null,chunks=[],audioContext=null,gainNode=null;
+
+function setCameraPosition(value){
+ camFrame.classList.remove('top-right','top-left','bottom-right','bottom-left');
+ camFrame.classList.add(value);
+}
+$('camPosition').addEventListener('change',e=>setCameraPosition(e.target.value));
+setCameraPosition($('camPosition').value);
+
+function updateMicLevel(){
+ const level=Number(micSlider.value);
+ micValue.value=level+'%';micValue.textContent=level+'%';
+ if(gainNode&&audioContext){
+  if(audioContext.state==='suspended') audioContext.resume().catch(()=>{});
+  gainNode.gain.setTargetAtTime(level/100,audioContext.currentTime,0.03);
+ }
+}
+micSlider.addEventListener('input',updateMicLevel);
+
+function stopTracks(s){if(s)s.getTracks().forEach(t=>t.stop());}
+function cleanupAudio(){
+ if(audioContext){const old=audioContext;audioContext=null;gainNode=null;old.close().catch(()=>{});}
+ recordingStream=null;
+}
+function stopCamera(message){
+ if(recorder&&recorder.state==='recording')recorder.stop();
+ stopTracks(cameraStream);cameraStream=null;
+ cleanupAudio();
+ cam.srcObject=null;camFrame.style.display='none';placeholder.style.display='block';
+ startBtn.disabled=false;stopBtn.disabled=true;recordBtn.disabled=true;
+ camStatus.textContent=message;
+}
+function cameraErrorMessage(err){
+ const n=err&&err.name||'UnknownError';
+ const map={
+  NotAllowedError:'التطبيق أو المتصفح لم يمنح إذن الكاميرا أو الميكروفون. راجع إذن التطبيق نفسه.',
+  PermissionDeniedError:'إذن الكاميرا أو الميكروفون مرفوض.',
+  NotFoundError:'لم يتم العثور على كاميرا أو ميكروفون.',
+  NotReadableError:'الكاميرا مستخدمة بواسطة تطبيق آخر أو النظام منع فتحها.',
+  OverconstrainedError:'الجهاز لا يقبل إعدادات الكاميرا المطلوبة.',
+  SecurityError:'يلزم فتح الموقع عبر HTTPS ومن خلال تطبيق يدعم الكاميرا.',
+  AbortError:'النظام أوقف تشغيل الكاميرا.'
+ };
+ return (map[n]||'تعذر تشغيل الكاميرا.')+' رمز الخطأ: '+n;
+}
+async function buildRecordingStream(source){
+ const audioTracks=source.getAudioTracks();
+ if(!audioTracks.length)return new MediaStream(source.getVideoTracks());
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return source;
+ const ctx=new AudioCtx();
+ try{
+  const input=ctx.createMediaStreamSource(new MediaStream(audioTracks));
+  const gain=ctx.createGain();
+  const output=ctx.createMediaStreamDestination();
+  input.connect(gain);gain.connect(output);
+  audioContext=ctx;gainNode=gain;
+  await ctx.resume();
+  updateMicLevel();
+  return new MediaStream([...source.getVideoTracks(),...output.stream.getAudioTracks()]);
+ }catch(err){await ctx.close().catch(()=>{});console.warn('Mic gain processing unavailable',err);return source;}
+}
+startBtn.addEventListener('click',async()=>{
+ if(cameraStream)return;
+ if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
+  camStatus.textContent='الكاميرا تحتاج HTTPS وتطبيق/متصفح يدعم getUserMedia.';return;
+ }
+ startBtn.disabled=true;camStatus.textContent='جاري طلب تشغيل الكاميرا والميكروفون...';
+ try{
+  const newStream=await navigator.mediaDevices.getUserMedia({
+   audio:{echoCancellation:true,noiseSuppression:true,autoGainControl:false},
+   video:{facingMode:{ideal:'user'},width:{ideal:640},height:{ideal:360},frameRate:{ideal:15,max:20}}
+  });
+  cameraStream=newStream;cam.srcObject=cameraStream;
+  await cam.play();
+  recordingStream=await buildRecordingStream(cameraStream);
+  camFrame.style.display='block';placeholder.style.display='none';
+  startBtn.disabled=true;stopBtn.disabled=false;
+  recordBtn.disabled=typeof MediaRecorder==='undefined';
+  camStatus.textContent='الكاميرا والميكروفون يعملان. يمكنك تغيير مكان إطار الوجه ومستوى صوت الميكروفون.';
+  recStatus.textContent=recordBtn.disabled?'التسجيل غير مدعوم في هذا التطبيق.':'جاهز للتسجيل.';
+  cameraStream.getTracks().forEach(track=>track.addEventListener('ended',()=>{
+   if(cameraStream&&!cameraStream.getTracks().some(t=>t.readyState==='live'))stopCamera('تم إيقاف الكاميرا بواسطة النظام.');
+  }));
+ }catch(err){
+  stopTracks(cameraStream);cameraStream=null;cleanupAudio();
+  startBtn.disabled=false;camStatus.textContent=cameraErrorMessage(err);console.error(err);
+ }
+});
+stopBtn.addEventListener('click',()=>stopCamera('تم إيقاف الكاميرا.'));
+
+function recorderOptions(){
+ if(!window.MediaRecorder||!MediaRecorder.isTypeSupported)return{};
+ for(const type of ['video/webm;codecs=vp8,opus','video/webm'])if(MediaRecorder.isTypeSupported(type))return{mimeType:type};
+ return{};
+}
+recordBtn.addEventListener('click',()=>{
+ if(!cameraStream||!cameraStream.getVideoTracks().some(t=>t.readyState==='live')){
+  recStatus.textContent='شغّل الكاميرا أولًا.';return;
+ }
+ if(!window.MediaRecorder){recStatus.textContent='التسجيل غير مدعوم في هذا التطبيق.';return;}
+ try{
+  chunks=[];
+  const source=recordingStream||cameraStream;
+  recorder=new MediaRecorder(source,recorderOptions());
+  recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
+  recorder.onerror=e=>{recStatus.textContent='حدث خطأ في التسجيل.';console.error(e.error||e);};
+  recorder.onstop=()=>{
+   if(!chunks.length){recStatus.textContent='لم يتم إنشاء ملف فيديو.';}
+   else{
+    const blob=new Blob(chunks,{type:recorder.mimeType||'video/webm'});
+    const url=URL.createObjectURL(blob),a=document.createElement('a');
+    a.href=url;a.download='GASSER-GAMING-STUDIO.webm';document.body.appendChild(a);a.click();a.remove();
+    setTimeout(()=>URL.revokeObjectURL(url),60000);
+    recStatus.textContent='تم إنشاء الفيديو. ابحث عنه في التنزيلات.';
+   }
+   recordBtn.disabled=!cameraStream;finishBtn.disabled=true;
+  };
+  recorder.start(1000);recordBtn.disabled=true;finishBtn.disabled=false;recStatus.textContent='جاري التسجيل...';
+ }catch(err){recStatus.textContent='تعذر بدء التسجيل: '+(err.name||'خطأ غير معروف');console.error(err);}
+});
+finishBtn.addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();});
+window.addEventListener('pagehide',()=>{stopTracks(cameraStream);if(audioContext)audioContext.close().catch(()=>{});});
+</script>
+</body>
+</html>
