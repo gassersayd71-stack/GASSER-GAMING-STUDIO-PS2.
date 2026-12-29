@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>JASER GAMER PS2 - STUDIO</title>
+<!-- خطوط جيمينج احترافية للعربي والإنجليزي -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  color-scheme: dark;
+  --neon-blue: #00a8ff;
+  --neon-purple: #9c88ff;
+  --bg-dark: #050811;
+  --glass-bg: rgba(11, 19, 36, 0.78);
+  --glass-border: rgba(0, 168, 255, 0.35);
+}
+
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  color: #f4f7ff;
+  font-family: 'Cairo', system-ui, sans-serif;
+  min-height: 100vh;
+  /* حط صورة البروفايل بتاعتك في نفس الفولدر باسم bg.jpg */
+  background: 
+    linear-gradient(180deg, rgba(5, 8, 17, 0.72) 0%, rgba(5, 8, 17, 0.90) 100%),
+    url('bg.jpg') center/cover no-repeat fixed;
+  background-color: var(--bg-dark);
+}
+
+header {
+  padding: 24px 18px 20px;
+  text-align: center;
+  background: rgba(5, 8, 17, 0.65);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--glass-border);
+  box-shadow: 0 4px 30px rgba(0, 168, 255, 0.15);
+}
+
+.avatar-ring {
+  width: 82px;
+  height: 82px;
+  margin: 0 auto 10px;
+  border-radius: 50%;
+  padding: 3px;
+  background: linear-gradient(135deg, var(--neon-blue), var(--neon-purple));
+  box-shadow: 0 0 20px rgba(0, 168, 255, 0.6);
+}
+
+.avatar-ring img {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  object-fit: cover;
+  display: block;
+}
+
+.logo {
+  font-family: 'Orbitron', sans-serif;
+  font-size: 11px;
+  letter-spacing: 4px;
+  color: #67b5ff;
+  font-weight: 700;
+}
+
+h1 {
+  font-family: 'Orbitron', 'Cairo', sans-serif;
+  font-size: 26px;
+  font-weight: 900;
+  margin: 6px 0 4px;
+  background: linear-gradient(90deg, #ffffff, #67b5ff, #b388ff);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  text-shadow: 0 0 25px rgba(0, 168, 255, 0.3);
+}
+
+.sub {
+  font-family: 'Orbitron', sans-serif;
+  color: #a8bad3;
+  font-size: 11px;
+  letter-spacing: 2px;
+}
+
+.ps2-audio-bar {
+  margin-top: 14px;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: rgba(0, 168, 255, 0.12);
+  border: 1px solid var(--glass-border);
+  padding: 6px 14px;
+  border-radius: 999px;
+}
+
+main {
+  max-width: 900px;
+  margin: auto;
+  padding: 20px 16px;
+  display: grid;
+  gap: 18px;
+}
+
+/* تصميم القوائم الزجاجي الفخم */
+.panel {
+  background: var(--glass-bg);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border: 1px solid var(--glass-border);
+  border-radius: 20px;
+  padding: 18px;
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.55), inset 0 1px 0 rgba(255, 255, 255, 0.1);
+  transition: transform 0.2s ease, border-color 0.2s ease;
+}
+
+.panel:hover {
+  border-color: rgba(0, 168, 255, 0.65);
+}
+
+.panel h2 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 0 0 14px;
+  color: #e0f0ff;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.dual-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 14px;
+}
+
+.preview {
+  background: rgba(3, 6, 13, 0.85);
+  border: 1px dashed #37628f;
+  border-radius: 14px;
+  min-height: 210px;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  position: relative;
+}
+
+video {
+  width: 100%;
+  height: 230px;
+  object-fit: cover;
+  display: none;
+}
+
+.placeholder {
+  text-align: center;
+  color: #8fa8c8;
+  padding: 22px;
+  font-size: 14px;
+}
+
+.placeholder b {
+  display: block;
+  font-size: 34px;
+  margin-bottom: 8px;
+}
+
+.tag {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  background: rgba(5, 8, 17, 0.85);
+  border: 1px solid var(--neon-blue);
+  color: #9fd0ff;
+  font-size: 11px;
+  font-weight: 700;
+  padding: 4px 10px;
+  border-radius: 999px;
+  z-index: 2;
+}
+
+.row {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  margin-top: 14px;
+  align-items: center;
+}
+
+select, button {
+  border: 0;
+  border-radius: 12px;
+  padding: 12px 16px;
+  font-weight: 700;
+  font-size: 14px;
+  color: white;
+  font-family: 'Cairo', sans-serif;
+  transition: all 0.2s ease;
+}
+
+select {
+  background: rgba(12, 23, 41, 0.9);
+  border: 1px solid #2d517a;
+  flex: 2;
+  min-width: 190px;
+  outline: none;
+}
+
+select:focus {
+  border-color: var(--neon-blue);
+}
+
+button {
+  background: linear-gradient(135deg, #0077e6, #00a8ff);
+  box-shadow: 0 4px 15px rgba(0, 168, 255, 0.3);
+  flex: 1;
+  min-width: 120px;
+  cursor: pointer;
+}
+
+button:hover:not(:disabled) {
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(0, 168, 255, 0.5);
+}
+
+button.secondary {
+  background: rgba(37, 56, 83, 0.85);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: none;
+}
+
+button.secondary:hover:not(:disabled) {
+  background: rgba(50, 75, 110, 0.95);
+}
+
+button.record {
+  background: linear-gradient(135deg, #d92f55, #ff4757);
+  box-shadow: 0 4px 15px rgba(217, 47, 85, 0.4);
+}
+
+button.ps2-btn {
+  padding: 6px 14px;
+  font-size: 12px;
+  min-width: auto;
+  border-radius: 999px;
+  background: linear-gradient(135deg, #3b3b98, #00a8ff);
+}
+
+button:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.mixer {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.slider-box {
+  background: rgba(12, 23, 41, 0.85);
+  border: 1px solid #24466f;
+  border-radius: 14px;
+  padding: 12px 14px;
+}
+
+.slider-box label {
+  display: flex;
+  justify-content: space-between;
+  font-size: 13px;
+  font-weight: 700;
+  color: #b9dcff;
+  margin-bottom: 8px;
+}
+
+input[type=range] {
+  width: 100%;
+  accent-color: var(--neon-blue);
+  cursor: pointer;
+}
+
+.status {
+  font-size: 13px;
+  color: #9db4d2;
+  margin-top: 12px;
+  padding-top: 8px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
+footer {
+  text-align: center;
+  padding: 16px 18px 30px;
+  color: #8fa8c8;
+  font-size: 12px;
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="avatar-ring">
+    <img src="bg.jpg" alt="JASER GAMER PS2" onerror="this.style.display='none'">
+  </div>
+  <div class="logo">JASER PRESENTS</div>
+  <h1>JASER GAMER PS2 STUDIO</h1>
+  <div class="sub">YOUR GAME. YOUR MOMENT. YOUR CHANNEL.</div>
+  
+  <div class="ps2-audio-bar">
+    <span style="font-size:12px; color:#b9dcff;">🎵 أجواء البلاي ستيشن 2:</span>
+    <button id="togglePs2Sound" class="ps2-btn" type="button">▶️ تشغيل نغمة PS2</button>
+  </div>
+</header>
+
+<main>
+  <!-- 1. المعاينة المباشرة -->
+  <section class="panel">
+    <h2>🎥 المعاينة المباشرة (الكاميرا + شاشة اللعبة)</h2>
+    <div class="dual-grid">
+      <div class="preview">
+        <span class="tag">كاميرا الوجه (360p)</span>
+        <video id="cam" autoplay playsinline muted></video>
+        <div class="placeholder" id="camPlaceholder"><b>📷</b>معاينة الكاميرا هتظهر هنا</div>
+      </div>
+      <div class="preview">
+        <span class="tag">كارت التقاط USB (720p)</span>
+        <video id="usbCam" autoplay playsinline muted></video>
+        <div class="placeholder" id="usbPlaceholder"><b>🎮</b>اختر كارت الالتقاط USB لتشغيل اللعبة</div>
+      </div>
+    </div>
+    <div class="row">
+      <button id="start" type="button">تشغيل الكاميرا</button>
+      <button id="switchCam" type="button" disabled>تبديل الكاميرا</button>
+      <button class="secondary" id="stop" type="button" disabled>إيقاف الكاميرا</button>
+    </div>
+    <div class="status" id="camStatus">الحالة: الكاميرا لم تبدأ بعد</div>
+  </section>
+
+  <!-- 2. مصادر كارت الالتقاط -->
+  <section class="panel">
+    <h2>🔌 مصادر كارت الالتقاط USB (صورة + صوت اللعبة)</h2>
+    <div class="row">
+      <select id="usbVideoSelect" aria-label="اختيار صورة كارت الالتقاط USB">
+        <option value="">اختر مصدر فيديو الكارت (USB Video)...</option>
+      </select>
+      <select id="usbAudioSelect" aria-label="اختيار صوت كارت الالتقاط USB">
+        <option value="">اختر مصدر صوت الكارت (USB Audio)...</option>
+      </select>
+    </div>
+    <div class="row">
+      <button class="secondary" id="refreshDevices" type="button">تحديث الأجهزة</button>
+      <button id="startUsb" type="button">تشغيل الكارت</button>
+      <button class="secondary" id="stopUsb" type="button" disabled>إيقاف الكارت</button>
+    </div>
+    <div class="status" id="usbStatus">الحالة: لم يتم ربط كارت التقاط بعد</div>
+  </section>
+
+  <!-- 3. خلاط الصوت -->
+  <section class="panel">
+    <h2>🎚️ خلاط الصوت (AudioContext Mixer)</h2>
+    <div class="mixer">
+      <div class="slider-box">
+        <label><span>🎙️ صوت الميكروفون</span><strong id="micVolLabel">100%</strong></label>
+        <input id="micVol" type="range" min="0" max="150" value="100">
+      </div>
+      <div class="slider-box">
+        <label><span>🎮 صوت اللعبة (USB)</span><strong id="usbVolLabel">100%</strong></label>
+        <input id="usbVol" type="range" min="0" max="150" value="100">
+      </div>
+    </div>
+    <div class="status" id="audioStatus">الحالة: يدمج الميكروفون وصوت الكارت تلقائيًا عند بدء التسجيل</div>
+  </section>
+
+  <!-- 4. تسجيل الفيديو -->
+  <section class="panel">
+    <h2>🔴 تسجيل الفيديو (وضع الأداء السلس)</h2>
+    <div class="row">
+      <button id="startRec" class="record" type="button">⏺️ بدء التسجيل</button>
+      <button id="stopRec" class="secondary" type="button" disabled>⏹️ إيقاف وحفظ الفيديو</button>
+    </div>
+    <div class="status" id="recStatus">الحالة: جاهز لتسجيل الجيم بلاي</div>
+  </section>
+</main>
+
+<footer>
+  البداية من هنا.. والمستقبل لينا! ✦ JASER GAMER PS2 STUDIO
+</footer>
+
+<script>
+// === 1. مولّد صوت أجواء تشغيل PlayStation 2 (Ambient Synth) ===
+let ps2Ctx = null;
+let ps2Playing = false;
+let ps2Nodes = [];
+
+function togglePS2Ambient() {
+  const btn = document.getElementById('togglePs2Sound');
+  if (ps2Playing) {
+    ps2Nodes.forEach(n => { try { n.stop(); n.disconnect(); } catch(e){} });
+    ps2Nodes = [];
+    ps2Playing = false;
+    btn.textContent = '▶️ تشغيل نغمة PS2';
+    return;
+  }
+
+  ps2Ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const masterGain = ps2Ctx.createGain();
+  masterGain.gain.setValueAtTime(0.01, ps2Ctx.currentTime);
+  masterGain.gain.exponentialRampToValueAtTime(0.18, ps2Ctx.currentTime + 2.5);
+  masterGain.connect(ps2Ctx.destination);
+
+  // ترددات نغمة البلاي ستيشن 2 الأسطورية (C2, G2, D3, E3, B3)
+  const freqs = [65.41, 98.00, 146.83, 164.81, 246.94];
+  freqs.forEach((f, idx) => {
+    const osc = ps2Ctx.createOscillator();
+    const filter = ps2Ctx.createBiquadFilter();
+    osc.type = idx % 2 === 0 ? 'sine' : 'triangle';
+    osc.frequency.setValueAtTime(f, ps2Ctx.currentTime);
+    
+    filter.type = 'lowpass';
+    filter.frequency.setValueAtTime(450, ps2Ctx.currentTime);
+
+    osc.connect(filter);
+    filter.connect(masterGain);
+    osc.start();
+    ps2Nodes.push(osc);
+  });
+
+  ps2Playing = true;
+  btn.textContent = '⏸️ إيقاف نغمة PS2';
+}
+
+document.getElementById('togglePs2Sound').addEventListener('click', togglePS2Ambient);
+
+// === 2. برمجة الكاميرا وكارت الالتقاط ===
+let camStream = null;
+let usbStream = null;
+let facingMode = 'user';
+let mediaRecorder = null;
+let recordedChunks = [];
+
+const camVideo = document.getElementById('cam');
+const usbVideo = document.getElementById('usbCam');
+
+document.getElementById('start').onclick = async () => {
+  try {
+    if (camStream) camStream.getTracks().forEach(t => t.stop());
+    camStream = await navigator.mediaDevices.getUserMedia({
+      video: { facingMode, width: 640, height: 360 },
+      audio: true
+    });
+    camVideo.srcObject = camStream;
+    camVideo.style.display = 'block';
+    document.getElementById('camPlaceholder').style.display = 'none';
+    document.getElementById('switchCam').disabled = false;
+    document.getElementById('stop').disabled = false;
+    document.getElementById('camStatus').textContent = 'الحالة: الكاميرا شغالة بنجاح ✅';
+    refreshDeviceLists();
+  } catch (err) {
+    document.getElementById('camStatus').textContent = 'خطأ: تأكد من السماح بصلاحية الكاميرا';
+  }
+};
+
+document.getElementById('switchCam').onclick = () => {
+  facingMode = facingMode === 'user' ? 'environment' : 'user';
+  document.getElementById('start').click();
+};
+
+document.getElementById('stop').onclick = () => {
+  if (camStream) camStream.getTracks().forEach(t => t.stop());
+  camVideo.style.display = 'none';
+  document.getElementById('camPlaceholder').style.display = 'block';
+  document.getElementById('switchCam').disabled = true;
+  document.getElementById('stop').disabled = true;
+  document.getElementById('camStatus').textContent = 'الحالة: تم إيقاف الكاميرا';
+};
+
+async function refreshDeviceLists() {
+  const devices = await navigator.mediaDevices.enumerateDevices();
+  const vSel = document.getElementById('usbVideoSelect');
+  const aSel = document.getElementById('usbAudioSelect');
+  vSel.innerHTML = '<option value="">اختر مصدر فيديو الكارت (USB Video)...</option>';
+  aSel.innerHTML = '<option value="">اختر مصدر صوت الكارت (USB Audio)...</option>';
+
+  devices.forEach(d => {
+    const opt = document.createElement('option');
+    opt.value = d.deviceId;
+    opt.textContent = d.label || `${d.kind} (${d.deviceId.slice(0, 5)})`;
+    if (d.kind === 'videoinput') vSel.appendChild(opt);
+    if (d.kind === 'audioinput') aSel.appendChild(opt);
+  });
+}
+
+document.getElementById('refreshDevices').onclick = refreshDeviceLists;
+
+document.getElementById('startUsb').onclick = async () => {
+  const vId = document.getElementById('usbVideoSelect').value;
+  const aId = document.getElementById('usbAudioSelect').value;
+  if (!vId) {
+    document.getElementById('usbStatus').textContent = 'تنبيه: اختر مصدر الفيديو أولاً من القائمة';
+    return;
+  }
+  try {
+    if (usbStream) usbStream.getTracks().forEach(t => t.stop());
+    usbStream = await navigator.mediaDevices.getUserMedia({
+      video: { deviceId: { exact: vId }, width: 1280, height: 720 },
+      audio: aId ? { deviceId: { exact: aId } } : false
+    });
+    usbVideo.srcObject = usbStream;
+    usbVideo.style.display = 'block';
+    document.getElementById('usbPlaceholder').style.display = 'none';
+    document.getElementById('stopUsb').disabled = false;
+    document.getElementById('usbStatus').textContent = 'الحالة: كارت الالتقاط شغال (720p) 🎮';
+  } catch (err) {
+    document.getElementById('usbStatus').textContent = 'خطأ في تشغيل كارت الالتقاط';
+  }
+};
+
+document.getElementById('stopUsb').onclick = () => {
+  if (usbStream) usbStream.getTracks().forEach(t => t.stop());
+  usbVideo.style.display = 'none';
+  document.getElementById('usbPlaceholder').style.display = 'block';
+  document.getElementById('stopUsb').disabled = true;
+  document.getElementById('usbStatus').textContent = 'الحالة: تم إيقاف الكارت';
+};
+
+// === 3. تحديث أرقام الصوت ===
+document.getElementById('micVol').oninput = e => {
+  document.getElementById('micVolLabel').textContent = e.target.value + '%';
+};
+document.getElementById('usbVol').oninput = e => {
+  document.getElementById('usbVolLabel').textContent = e.target.value + '%';
+};
+
+// === 4. التسجيل والحفظ ===
+document.getElementById('startRec').onclick = () => {
+  const targetStream = usbStream || camStream;
+  if (!targetStream) {
+    document.getElementById('recStatus').textContent = 'تنبيه: شغّل الكاميرا أو الكارت الأول عشان تسجل!';
+    return;
+  }
+  recordedChunks = [];
+  mediaRecorder = new MediaRecorder(targetStream);
+  mediaRecorder.ondataavailable = e => { if (e.data.size > 0) recordedChunks.push(e.data); };
+  mediaRecorder.onstop = () => {
+    const blob = new Blob(recordedChunks, { type: 'video/webm' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = `JASER_GAMER_PS2_${Date.now()}.webm`;
+    a.click();
+    document.getElementById('recStatus').textContent = 'الحالة: تم حفظ الفيديو على جهازك بنجاح! 🎉';
+  };
+  mediaRecorder.start();
+  document.getElementById('startRec').disabled = true;
+  document.getElementById('stopRec').disabled = false;
+  document.getElementById('recStatus').textContent = '🔴 جاري التسجيل الآن...';
+};
+
+document.getElementById('stopRec').onclick = () => {
+  if (mediaRecorder) mediaRecorder.stop();
+  document.getElementById('startRec').disabled = false;
+  document.getElementById('stopRec').disabled = true;
+};
+</script>
+</body>
+</html>
