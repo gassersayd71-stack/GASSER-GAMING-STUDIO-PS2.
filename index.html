@@ -17,10 +17,13 @@ main{width:min(720px,100%);margin:auto;padding:16px;display:grid;gap:14px}
 h2{font-size:16px;margin:0 0 12px;color:#b9dcff}
 .preview{position:relative;background:#03060d;border:1px solid #37628f;border-radius:13px;min-height:220px;overflow:hidden;display:grid;place-items:center}
 .placeholder{text-align:center;color:#8fa8c8;padding:25px}.placeholder b{display:block;font-size:34px;margin-bottom:8px}
-.cam-frame{position:absolute;z-index:2;width:34%;max-width:190px;aspect-ratio:4/3;display:none;overflow:hidden;border:3px solid transparent;border-radius:14px;background:linear-gradient(#050b18,#050b18) padding-box,linear-gradient(135deg,#168cff,#a855f7) border-box;box-shadow:0 0 16px #168cff77}
-.cam-frame video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
+.cam-frame{position:absolute;z-index:2;width:34%;max-width:190px;display:none;overflow:visible}
+.cam-window{width:100%;aspect-ratio:4/3;overflow:hidden;border:3px solid transparent;border-radius:14px;background:linear-gradient(#050b18,#050b18) padding-box,linear-gradient(135deg,#168cff,#a855f7) border-box;box-shadow:0 0 16px #168cff77}
+.cam-window video{display:block;width:100%;height:100%;object-fit:cover;transform:scaleX(-1)}
 .cam-frame.top-right{top:9px;right:9px}.cam-frame.top-left{top:9px;left:9px}
 .cam-frame.bottom-right{bottom:9px;right:9px}.cam-frame.bottom-left{bottom:9px;left:9px}
+.brand-name{display:block;margin-top:4px;text-align:center;white-space:nowrap;font-family:Georgia,"Times New Roman",serif;font-size:clamp(12px,3.1vw,18px);font-weight:900;letter-spacing:1.5px;line-height:1.2;background:linear-gradient(105deg,#fff4b8 0%,#d79b2e 20%,#fff0a0 39%,#a96218 58%,#f9df83 76%,#9a5a16 100%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 1px 2px #000) drop-shadow(0 0 5px #d99a2d55)}
+.brand-name span{color:#f3d77d}
 .row{display:flex;gap:9px;flex-wrap:wrap;margin-top:12px}
 button,select{border:0;border-radius:12px;padding:12px 14px;font-weight:800;color:white;background:#176fd0;flex:1;min-width:115px;cursor:pointer}
 button.secondary,select{background:#253853;border:1px solid #355477}
@@ -31,6 +34,14 @@ button.record{background:#d92f55}button:disabled{opacity:.45;cursor:not-allowed}
 input[type=range]{width:100%;accent-color:#2695ff;direction:ltr;margin:13px 0 4px}
 .small,.note{font-size:12px;line-height:1.7;color:#9fb2cc}
 .game{height:125px;background:linear-gradient(135deg,#102a4c,#080d19);border-radius:13px;display:grid;place-items:center;text-align:center;color:#91acd0}
+.music-title{font-size:14px;font-weight:800;color:#f5d98a;min-height:24px;overflow-wrap:anywhere}
+.music-controls button{min-width:70px}
+.music-controls .play{background:linear-gradient(135deg,#176fd0,#7045c7)}
+.music-range{margin-top:10px}
+.music-range input{width:100%;accent-color:#d6a43d;direction:ltr}
+.music-options{display:flex;align-items:center;gap:9px;flex-wrap:wrap;margin-top:10px}
+.music-options label{font-size:12px;color:#b8cbe5}
+.music-options select{min-width:0}
 footer{text-align:center;padding:12px 18px 28px;color:#6f88a9;font-size:11px}
 @media(max-width:420px){h1{font-size:21px}.cam-frame{width:39%}}
 </style>
@@ -42,7 +53,10 @@ footer{text-align:center;padding:12px 18px 28px;color:#6f88a9;font-size:11px}
 <h2>🎥 كاميرا الوجه والميكروفون</h2>
 <div class="preview" id="preview">
  <div class="placeholder" id="placeholder"><b>📷</b>معاينة الكاميرا هتظهر هنا</div>
- <div class="cam-frame bottom-right" id="camFrame"><video id="cam" autoplay playsinline muted></video></div>
+ <div class="cam-frame bottom-right" id="camFrame">
+  <div class="cam-window"><video id="cam" autoplay playsinline muted></video></div>
+  <div class="brand-name">𓆩 GASSER 𓆪</div>
+ </div>
 </div>
 <div class="row"><button id="start" type="button">تشغيل الكاميرا</button><button id="stop" class="secondary" type="button" disabled>إيقاف الكاميرا</button></div>
 <div class="control">
@@ -64,6 +78,33 @@ footer{text-align:center;padding:12px 18px 28px;color:#6f88a9;font-size:11px}
 </div>
 <div class="status" id="camStatus" aria-live="polite">الحالة: الكاميرا لم تبدأ بعد.</div>
 </section>
+
+<section class="panel">
+<h2>🎵 موسيقى GASSER</h2>
+<div class="music-title" id="trackName">جاهز لتشغيل قائمة الأغاني</div>
+<audio id="music" preload="metadata"></audio>
+<div class="row music-controls">
+ <button id="prevTrack" class="secondary" type="button">⏮ السابق</button>
+ <button id="toggleMusic" class="play" type="button">▶ تشغيل</button>
+ <button id="nextTrack" class="secondary" type="button">التالي ⏭</button>
+</div>
+<div class="music-range">
+ <div class="control-head"><label for="musicVolume">🔊 مستوى صوت الموسيقى</label><output id="musicValue">35%</output></div>
+ <input id="musicVolume" type="range" min="0" max="100" value="35" step="1">
+</div>
+<div class="music-options">
+ <button id="shuffleBtn" class="secondary" type="button" aria-pressed="true">🔀 عشوائي: يعمل</button>
+ <label for="trackSelect">اختيار أغنية:</label>
+ <select id="trackSelect" aria-label="اختيار أغنية">
+  <option value="0">عزيمة الحديد</option>
+  <option value="1">جاسر بيهز الجبال</option>
+  <option value="2">جاسر في الصدارة</option>
+ </select>
+</div>
+<div class="status" id="musicStatus" aria-live="polite">اضغط تشغيل لبدء الموسيقى. المتصفح يحتاج لمسة منك قبل تشغيل الصوت.</div>
+<div class="small">تبدأ الأغاني عشوائيًا، وبعد انتهاء كل أغنية ينتقل المشغّل تلقائيًا لأغنية أخرى.</div>
+</section>
+
 <section class="panel">
 <h2>🎮 شاشة اللعبة</h2>
 <div class="game">مكان عرض لعبة PS2<br><small>سيتم ربط كارت الالتقاط في مرحلة لاحقة</small></div>
@@ -73,16 +114,27 @@ footer{text-align:center;padding:12px 18px 28px;color:#6f88a9;font-size:11px}
 <div class="row"><button id="record" class="record" type="button" disabled>بدء التسجيل</button><button id="finish" class="secondary" type="button" disabled>إنهاء التسجيل</button></div>
 <div class="status" id="recStatus" aria-live="polite">شغّل الكاميرا أولًا لبدء التسجيل.</div>
 </section>
-<section class="panel note">هذه النسخة تشغّل كاميرا الوجه وتسجل الفيديو وصوت الميكروفون. لا تسجل لعبة PS2 ولا تقدم بثًا مباشرًا قبل توصيل مصدر اللعبة وبناء ميزة البث.</section>
+<section class="panel note">هذه النسخة تشغّل كاميرا الوجه وتسجل الفيديو وصوت الميكروفون. عند دعم Web Audio، تُضاف الموسيقى التي تعمل إلى التسجيل أيضًا. لا تسجل لعبة PS2 ولا تقدم بثًا مباشرًا قبل توصيل مصدر اللعبة وبناء ميزة البث.</section>
 </main>
 <footer>GASSER GAMING STUDIO • MOBILE STUDIO</footer>
+
 <script>
 'use strict';
 const $=id=>document.getElementById(id);
 const cam=$('cam'),camFrame=$('camFrame'),placeholder=$('placeholder');
 const startBtn=$('start'),stopBtn=$('stop'),recordBtn=$('record'),finishBtn=$('finish');
 const camStatus=$('camStatus'),recStatus=$('recStatus'),micSlider=$('micVolume'),micValue=$('micValue');
-let cameraStream=null,recordingStream=null,recorder=null,chunks=[],audioContext=null,gainNode=null;
+const music=$('music'),trackName=$('trackName'),musicStatus=$('musicStatus');
+const musicVolume=$('musicVolume'),musicValue=$('musicValue'),toggleMusicBtn=$('toggleMusic');
+const shuffleBtn=$('shuffleBtn'),trackSelect=$('trackSelect');
+
+const tracks=[
+ {name:'عزيمة الحديد',src:'assets/azimet-el-hadid.mp3'},
+ {name:'جاسر بيهز الجبال',src:'assets/gasser-behez-elgebal.mp3'},
+ {name:'جاسر في الصدارة',src:'assets/gasser-fi-el-sadara.mp3'}
+];
+let currentTrack=0,shuffle=true,history=[],cameraStream=null,recorder=null,chunks=[];
+let audioContext=null,micGainNode=null,micSourceNode=null,musicSourceNode=null,musicGainNode=null,recordDestination=null,micGraphReady=false;
 
 function setCameraPosition(value){
  camFrame.classList.remove('top-right','top-left','bottom-right','bottom-left');
@@ -91,29 +143,76 @@ function setCameraPosition(value){
 $('camPosition').addEventListener('change',e=>setCameraPosition(e.target.value));
 setCameraPosition($('camPosition').value);
 
+function stopTracks(s){if(s)s.getTracks().forEach(t=>t.stop());}
+
 function updateMicLevel(){
  const level=Number(micSlider.value);
  micValue.value=level+'%';micValue.textContent=level+'%';
- if(gainNode&&audioContext){
-  if(audioContext.state==='suspended') audioContext.resume().catch(()=>{});
-  gainNode.gain.setTargetAtTime(level/100,audioContext.currentTime,0.03);
+ if(micGainNode&&audioContext){
+  if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+  micGainNode.gain.setTargetAtTime(level/100,audioContext.currentTime,0.03);
  }
 }
 micSlider.addEventListener('input',updateMicLevel);
 
-function stopTracks(s){if(s)s.getTracks().forEach(t=>t.stop());}
-function cleanupAudio(){
- if(audioContext){const old=audioContext;audioContext=null;gainNode=null;old.close().catch(()=>{});}
- recordingStream=null;
+function updateMusicVolume(){
+ const level=Number(musicVolume.value);
+ musicValue.value=level+'%';musicValue.textContent=level+'%';
+ if(musicGainNode&&audioContext)musicGainNode.gain.setTargetAtTime(level/100,audioContext.currentTime,0.03);
+ else music.volume=level/100;
 }
+musicVolume.addEventListener('input',updateMusicVolume);
+
+function ensureAudioGraph(){
+ const AudioCtx=window.AudioContext||window.webkitAudioContext;
+ if(!AudioCtx)return false;
+ try{
+  if(!audioContext)audioContext=new AudioCtx();
+  if(!recordDestination)recordDestination=audioContext.createMediaStreamDestination();
+  if(!musicSourceNode){
+   musicSourceNode=audioContext.createMediaElementSource(music);
+   musicGainNode=audioContext.createGain();
+   musicSourceNode.connect(musicGainNode);
+   musicGainNode.connect(audioContext.destination);
+   musicGainNode.connect(recordDestination);
+   updateMusicVolume();
+  }
+  if(audioContext.state==='suspended')audioContext.resume().catch(()=>{});
+  return true;
+ }catch(error){
+  console.warn('Audio graph unavailable:',error);
+  return false;
+ }
+}
+
+function getRecordingStream(){
+ if(!cameraStream)return null;
+ const videoTracks=cameraStream.getVideoTracks();
+ const mixedAudio=recordDestination?recordDestination.stream.getAudioTracks():[];
+ if(micGraphReady&&mixedAudio.length){
+  return new MediaStream([...videoTracks,...mixedAudio]);
+ }
+ if(musicSourceNode&&mixedAudio.length){
+  return new MediaStream([...videoTracks,...cameraStream.getAudioTracks(),...mixedAudio]);
+ }
+ return cameraStream;
+}
+
+function cleanupMicGraph(){
+ if(micSourceNode){try{micSourceNode.disconnect();}catch(e){}micSourceNode=null;}
+ if(micGainNode){try{micGainNode.disconnect();}catch(e){}micGainNode=null;}
+ micGraphReady=false;
+}
+
 function stopCamera(message){
  if(recorder&&recorder.state==='recording')recorder.stop();
  stopTracks(cameraStream);cameraStream=null;
- cleanupAudio();
+ cleanupMicGraph();
  cam.srcObject=null;camFrame.style.display='none';placeholder.style.display='block';
  startBtn.disabled=false;stopBtn.disabled=true;recordBtn.disabled=true;
  camStatus.textContent=message;
 }
+
 function cameraErrorMessage(err){
  const n=err&&err.name||'UnknownError';
  const map={
@@ -127,23 +226,21 @@ function cameraErrorMessage(err){
  };
  return (map[n]||'تعذر تشغيل الكاميرا.')+' رمز الخطأ: '+n;
 }
-async function buildRecordingStream(source){
- const audioTracks=source.getAudioTracks();
- if(!audioTracks.length)return new MediaStream(source.getVideoTracks());
- const AudioCtx=window.AudioContext||window.webkitAudioContext;
- if(!AudioCtx)return source;
- const ctx=new AudioCtx();
+
+function connectMicrophoneToRecording(){
+ if(!cameraStream||!cameraStream.getAudioTracks().length)return;
+ if(!ensureAudioGraph())return;
  try{
-  const input=ctx.createMediaStreamSource(new MediaStream(audioTracks));
-  const gain=ctx.createGain();
-  const output=ctx.createMediaStreamDestination();
-  input.connect(gain);gain.connect(output);
-  audioContext=ctx;gainNode=gain;
-  await ctx.resume();
+  const micStream=new MediaStream(cameraStream.getAudioTracks());
+  micSourceNode=audioContext.createMediaStreamSource(micStream);
+  micGainNode=audioContext.createGain();
+  micSourceNode.connect(micGainNode);
+  micGainNode.connect(recordDestination);
+  micGraphReady=true;
   updateMicLevel();
-  return new MediaStream([...source.getVideoTracks(),...output.stream.getAudioTracks()]);
- }catch(err){await ctx.close().catch(()=>{});console.warn('Mic gain processing unavailable',err);return source;}
+ }catch(error){console.warn('Mic processing unavailable:',error);cleanupMicGraph();}
 }
+
 startBtn.addEventListener('click',async()=>{
  if(cameraStream)return;
  if(!window.isSecureContext||!navigator.mediaDevices||!navigator.mediaDevices.getUserMedia){
@@ -157,7 +254,7 @@ startBtn.addEventListener('click',async()=>{
   });
   cameraStream=newStream;cam.srcObject=cameraStream;
   await cam.play();
-  recordingStream=await buildRecordingStream(cameraStream);
+  connectMicrophoneToRecording();
   camFrame.style.display='block';placeholder.style.display='none';
   startBtn.disabled=true;stopBtn.disabled=false;
   recordBtn.disabled=typeof MediaRecorder==='undefined';
@@ -167,7 +264,7 @@ startBtn.addEventListener('click',async()=>{
    if(cameraStream&&!cameraStream.getTracks().some(t=>t.readyState==='live'))stopCamera('تم إيقاف الكاميرا بواسطة النظام.');
   }));
  }catch(err){
-  stopTracks(cameraStream);cameraStream=null;cleanupAudio();
+  stopTracks(cameraStream);cameraStream=null;cleanupMicGraph();
   startBtn.disabled=false;camStatus.textContent=cameraErrorMessage(err);console.error(err);
  }
 });
@@ -185,7 +282,7 @@ recordBtn.addEventListener('click',()=>{
  if(!window.MediaRecorder){recStatus.textContent='التسجيل غير مدعوم في هذا التطبيق.';return;}
  try{
   chunks=[];
-  const source=recordingStream||cameraStream;
+  const source=getRecordingStream()||cameraStream;
   recorder=new MediaRecorder(source,recorderOptions());
   recorder.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data);};
   recorder.onerror=e=>{recStatus.textContent='حدث خطأ في التسجيل.';console.error(e.error||e);};
@@ -204,7 +301,69 @@ recordBtn.addEventListener('click',()=>{
  }catch(err){recStatus.textContent='تعذر بدء التسجيل: '+(err.name||'خطأ غير معروف');console.error(err);}
 });
 finishBtn.addEventListener('click',()=>{if(recorder&&recorder.state==='recording')recorder.stop();});
-window.addEventListener('pagehide',()=>{stopTracks(cameraStream);if(audioContext)audioContext.close().catch(()=>{});});
+
+function chooseNextTrack(){
+ if(tracks.length<2)return currentTrack;
+ if(shuffle){
+  let next=currentTrack;
+  while(next===currentTrack)next=Math.floor(Math.random()*tracks.length);
+  return next;
+ }
+ return (currentTrack+1)%tracks.length;
+}
+function loadTrack(index,autoplay){
+ currentTrack=(index+tracks.length)%tracks.length;
+ const track=tracks[currentTrack];
+ music.src=track.src;music.load();
+ trackName.textContent=track.name;
+ trackSelect.value=String(currentTrack);
+ if(autoplay)playMusic();
+}
+async function playMusic(){
+ try{
+  ensureAudioGraph();
+  if(audioContext&&audioContext.state==='suspended')await audioContext.resume();
+  await music.play();
+  toggleMusicBtn.textContent='⏸ إيقاف مؤقت';
+  musicStatus.textContent='تعمل الآن: '+tracks[currentTrack].name;
+ }catch(error){
+  toggleMusicBtn.textContent='▶ تشغيل';
+  musicStatus.textContent=error&&error.name==='NotAllowedError'?'اضغط تشغيل مرة أخرى للسماح للموقع بتشغيل الموسيقى.':'تعذر تشغيل الملف الصوتي. تأكد من رفع مجلد assets مع صفحة الموقع.';
+  console.warn(error);
+ }
+}
+function pauseMusic(){
+ music.pause();toggleMusicBtn.textContent='▶ تشغيل';musicStatus.textContent='الموسيقى متوقفة مؤقتًا.';
+}
+toggleMusicBtn.addEventListener('click',()=>{
+ if(music.paused)playMusic();else pauseMusic();
+});
+$('nextTrack').addEventListener('click',()=>{
+ history.push(currentTrack);loadTrack(chooseNextTrack(),true);
+});
+$('prevTrack').addEventListener('click',()=>{
+ if(history.length){loadTrack(history.pop(),true);}
+ else loadTrack((currentTrack+tracks.length-1)%tracks.length,true);
+});
+shuffleBtn.addEventListener('click',()=>{
+ shuffle=!shuffle;shuffleBtn.setAttribute('aria-pressed',String(shuffle));
+ shuffleBtn.textContent=shuffle?'🔀 عشوائي: يعمل':'🔀 عشوائي: متوقف';
+});
+trackSelect.addEventListener('change',e=>{history.push(currentTrack);loadTrack(Number(e.target.value),!music.paused);});
+music.addEventListener('ended',()=>{
+ history.push(currentTrack);loadTrack(chooseNextTrack(),true);
+});
+music.addEventListener('error',()=>{
+ musicStatus.textContent='تعذر تحميل الأغنية. تأكد من وجود ملفات الصوت داخل مجلد assets.';
+});
+music.addEventListener('play',()=>{toggleMusicBtn.textContent='⏸ إيقاف مؤقت';});
+music.addEventListener('pause',()=>{toggleMusicBtn.textContent='▶ تشغيل';});
+loadTrack(0,false);updateMusicVolume();updateMicLevel();
+
+window.addEventListener('pagehide',()=>{
+ stopTracks(cameraStream);
+ if(audioContext)audioContext.close().catch(()=>{});
+});
 </script>
 </body>
 </html>
